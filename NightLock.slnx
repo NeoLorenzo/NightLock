@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NightLock/NightLock.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NightLock.Tests/NightLock.Tests.csproj" />
+  </Folder>
+</Solution>

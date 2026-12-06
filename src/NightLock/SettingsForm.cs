@@ -56,7 +56,7 @@ sealed class SettingsForm : Form
         Row(messages, "Final warning message", _finalMessage);
         Row(messages, "", Flow(_previewSleep, _previewFinal));
 
-        var power = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+        var power = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, Margin = Padding.Empty };
         _powerBox.Controls.Add(_power);
         power.Controls.Add(_powerBox);
         _powerSettings.Margin = new Padding(0, 10, 0, 0);
@@ -72,7 +72,7 @@ sealed class SettingsForm : Form
 
         var body = new FlowLayoutPanel
         {
-            FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true,
+            FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
             Padding = new Padding(20, 16, 20, 18), Margin = Padding.Empty,
         };
         body.Controls.Add(Ui.Card("Schedule", schedule));
@@ -80,7 +80,7 @@ sealed class SettingsForm : Form
         body.Controls.Add(Ui.Card("Overnight jobs", power));
         body.Controls.Add(footer);
 
-        var layout = new TableLayoutPanel { ColumnCount = 1, AutoSize = true, Margin = Padding.Empty, Padding = Padding.Empty };
+        var layout = new TableLayoutPanel { ColumnCount = 1, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = Padding.Empty, Padding = Padding.Empty };
         layout.Controls.Add(HeaderBand(), 0, 0);
         layout.Controls.Add(body, 0, 1);
         Controls.Add(layout);
@@ -307,7 +307,7 @@ static class Ui
             MinimumSize = new Size(CardWidth, 0), Padding = new Padding(18, 14, 18, 16), Margin = new Padding(0, 0, 0, 14),
         };
         card.Paint += (_, e) => e.Graphics.DrawRectangle(new Pen(Border), 0, 0, card.Width - 1, card.Height - 1);
-        var stack = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+        var stack = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, Margin = Padding.Empty };
         stack.Controls.Add(new Label
         {
             Text = title, AutoSize = true, ForeColor = Text, Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),

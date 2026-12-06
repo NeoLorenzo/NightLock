@@ -23,8 +23,9 @@ Every time, message and duration can be changed in the settings window.
 
 Locking doesn't pause anything. **Sleep and hibernate do.** If Windows is set to sleep after some idle time,
 it will go to sleep while locked, and every program stops until you wake it. The settings window reads your
-power plan and warns you if that will happen, with a button to open Windows power settings, where you can set
-sleep to "Never".
+power plan, plugged in and on battery separately, and warns you if the PC will sleep while plugged in, with a
+button to open Windows power settings, where you can set sleep to "Never". If it only sleeps on battery, it tells
+you to leave it plugged in overnight.
 
 ## Install
 
@@ -32,11 +33,12 @@ sleep to "Never".
 2. Download `NightLock.exe` from the releases page and open it.
 3. Adjust the settings, then click **Turn on**.
 
-Turning it on copies NightLock to `%LOCALAPPDATA%\NightLock` and creates one scheduled task, "NightLock", for
-your user. It runs at the warning time, when you sign in, and every time you unlock. No admin rights needed.
+Turning it on copies NightLock to `%LOCALAPPDATA%\NightLock`, adds it to the Start menu, and creates one scheduled
+task, "NightLock", for your user. The task runs at the warning time, when you sign in, and every time you unlock.
+No admin rights needed.
 
-To change settings later, open `%LOCALAPPDATA%\NightLock\NightLock.exe`. To remove it, click **Turn off**,
-then delete that folder.
+To change settings later, search for NightLock in the Start menu. To remove it, click **Turn off** (which also
+removes the Start menu entry), then delete `%LOCALAPPDATA%\NightLock`.
 
 ## It's not a prison
 

@@ -36,6 +36,9 @@ static class Program
             return 0;
         }
 
+#pragma warning disable WFO5001 // dark mode for native controls (spin buttons, scrollbars) is still marked experimental
+        Application.SetColorMode(SystemColorMode.Dark);
+#pragma warning restore WFO5001
         Application.Run(new SettingsForm(config));
         return 0;
     }

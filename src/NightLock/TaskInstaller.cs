@@ -41,12 +41,35 @@ static class TaskInstaller
             if (code != 0) throw new InvalidOperationException(output.Trim());
         }
         finally { File.Delete(xmlPath); }
+
+        CreateStartMenuShortcut();
     }
 
     public static void TurnOff()
     {
         var (code, output) = Schtasks($"/delete /tn \"{TaskName}\" /f");
         if (code != 0 && IsOn()) throw new InvalidOperationException(output.Trim());
+        File.Delete(StartMenuShortcut);
+    }
+
+    /// <summary>Start menu entry, so Windows search finds NightLock.</summary>
+    public static string StartMenuShortcut =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "NightLock.lnk");
+
+    static void CreateStartMenuShortcut()
+    {
+        var shellType = Type.GetTypeFromProgID("WScript.Shell");
+        if (shellType == null) return;
+        dynamic shell = Activator.CreateInstance(shellType)!;
+        try
+        {
+            dynamic link = shell.CreateShortcut(StartMenuShortcut);
+            link.TargetPath = InstalledExe;
+            link.WorkingDirectory = Config.Dir;
+            link.Description = "NightLock settings";
+            link.Save();
+        }
+        finally { System.Runtime.InteropServices.Marshal.FinalReleaseComObject(shell); }
     }
 
     internal static string TaskXml(Config c, string exe, string user)

@@ -3,6 +3,8 @@
 NightLock locks your Windows PC during the sleep hours you set, and keeps locking it again if you unlock it.
 It never shuts down or closes anything, so unsaved work and overnight jobs (builds, downloads, AI agents) keep running.
 
+<img src="docs/settings.png" alt="The NightLock settings window: schedule, messages, overnight-jobs check and the on/off switch" width="560">
+
 ## What it does
 
 With the default settings (lock from 00:00 to 08:00):
